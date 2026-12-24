@@ -1,14 +1,11 @@
-# Бексонечный генератор чисел Фиббоначи
-def fibb():
-    a, b = 0, 1
-    while True:
-        yield a
-        a, b = b, a + b
+import string
 
+text = input("Введите текст: ")
 
-# Использование генератора
-a = fibb()
-# Вывод 10 первых чисел Фиббоначи
-for i in range(10):
-    print(next(a), end=" ")
-print()
+# Приведение к нижнему регистру и удаление знаков пунктуации
+clean_text = text.lower().translate(str.maketrans("", "", string.punctuation))
+
+# Разбивание слов на множества
+unique_words = set(clean_text.split())
+
+print("Количество уникальных слов:", len(unique_words))
