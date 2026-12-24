@@ -1,40 +1,53 @@
 #include <iostream>
-#include <sstream>
-#include <string>
-#include <unordered_set>
+#include <vector>
+#include <stdexcept>
 using namespace std;
 
-//Разбиение текста на слова
-unordered_set<string>getWords(const string& text){
-    unordered_set<string>words;
-    istringstream iss(text);
-    string w;
-    while(iss >> w){
-        words.insert(w);
+//Разбиение массива на батчи
+vector<vector<int>>batchGenerator(const vector<int>& nums, int size){
+    if(size <= 0){
+        throw invalid_argument("Размер батча должен быть больше 0");
     }
-    return words;
+    vector<vector<int>>res;
+    vector<int>batch;
+    for(int x: nums){
+        batch.push_back(x);
+        if(batch.size() == size){
+            res.push_back(batch);
+            batch.clear();
+        }
+    }
+    if(!batch.empty()){
+        res.push_back(batch);
+    }
+    return res;
 }
 
 int main(){
-    //Ввод текстов
-    string text1;
-    cout << "Введите первый текст: ";
-    getline(cin, text1);
-    string text2;
-    cout << "Введите второй текст: ";
-    getline(cin, text2);
-
-    //Поиск общих слов
-    auto set1 = getWords(text1);
-    auto set2 = getWords(text2);
+    //Исходные данные
+    vector<int>nums;
+    int n;
+    cout << "Введите количество элементов: ";
+    cin >> n;
+    for(int i=0; i<n; ++i){
+        int a;
+        cout << "Введите элемент: ";
+        cin >> a;
+        nums.push_back(a);
+    }
+    int raz;
+    cout << "Введите размер разбиения: ";
+    cin >> raz;
+    auto batches = batchGenerator(nums, raz);
 
     //Вывод результата
-    cout << "Общие слова: ";
-    for(const auto& w: set1){
-        if(set2.count(w)){
-            cout << w << " ";
+    for(const auto& b: batches){
+        cout << "[";
+        for(size_t i=0; i<b.size(); ++i){
+            cout << b[i];
+            if(i+1 < b.size()) cout << ", ";
         }
+        cout << "]\n";
     }
-    cout << "\n";
     return 0;
 }
